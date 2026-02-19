@@ -30,13 +30,6 @@ Modern React frontend application with authentication, payment integration, and 
 npm install
 ```
 
-### Environment Variables
-
-Create a `.env` file in the client directory:
-
-```env
-VITE_API_URL=http://localhost:5000/api
-```
 
 ### Run Development Server
 
