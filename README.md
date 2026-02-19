@@ -1,359 +1,255 @@
-# MERN Stack Authentication & Razorpay Integration
+# PayAuth - Authentication & Payment Platform
 
-A full-stack web application built with the MERN stack (MongoDB, Express.js, React, Node.js) featuring user authentication and mock Razorpay payment integration.
+A full-stack MERN application with user authentication, real-time form validation, and Razorpay payment integration.
 
-## 🚀 Features
+## Quick Start
 
-### Authentication
-- User registration with validation
-- User login with JWT authentication
-- Protected routes
-- Secure password hashing with bcrypt
-- Token-based session management
-
-### Frontend
-- Modern, responsive UI with Tailwind CSS
-- Blue color theme throughout
-- Split-screen layout (form left, image right) for login/register pages
-- Form validation (email format, password strength)
-- Loading states and error handling
-- User dashboard with profile information
-
-### Payment Integration
-- Mock Razorpay payment button with backend API
-- Three subscription tiers (Basic, Pro, Enterprise)
-- Complete payment flow (create order → process → verify)
-- Payment history tracking in database
-- Razorpay branding and UI elements
-- Secure payment endpoints with authentication
-
-### Validation
-- Email format validation (regex pattern)
-- Password strength requirements:
-  - Minimum 8 characters
-  - At least 1 uppercase letter
-  - At least 1 lowercase letter
-  - At least 1 number
-- Name length validation
-- Password confirmation matching
-
-## 📋 Prerequisites
-
-- Node.js (v14 or higher)
-- MongoDB (local or Atlas)
+### Prerequisites
+- Node.js (v14+)
+- MongoDB (running locally or MongoDB Atlas URI)
 - npm or yarn
 
-## 🛠️ Installation
+### Installation & Setup
 
-### 1. Clone the repository
-
+1. **Clone and Install**
 ```bash
+# Clone the repository
 git clone <repository-url>
-cd <project-directory>
-```
+cd payauth
 
-### 2. Install Backend Dependencies
-
-```bash
+# Install backend dependencies
 cd server
 npm install
-```
 
-### 3. Install Frontend Dependencies
-
-```bash
-cd client
+# Install frontend dependencies
+cd ../client
 npm install
 ```
 
-### 4. Environment Configuration
+2. **Configure Environment Variables**
 
-#### Backend (.env in server directory)
-
+Create `.env` file in `server` directory:
 ```env
 PORT=5000
-MONGODB_URI=mongodb://localhost:27017/mern-auth
-JWT_SECRET=your_jwt_secret_key_here
+MONGODB_URI=mongodb://localhost:27017/payauth
+JWT_SECRET=your_secret_key_here_change_in_production
 NODE_ENV=development
 ```
 
-#### Frontend (.env in client directory)
 
-```env
-VITE_API_URL=http://localhost:5000/api
+3. **Start MongoDB**
+```bash
+# If using local MongoDB
+mongod
+
+# Or use MongoDB Atlas connection string in MONGODB_URI
 ```
 
-## 🚀 Running the Application
+4. **Run the Application**
 
-### Start Backend Server
+Open two terminal windows:
 
+**Terminal 1 - Backend:**
 ```bash
 cd server
-npm start
+npm run dev
 ```
+Backend runs on `http://localhost:5000`
 
-The backend will run on `http://localhost:5000`
-
-### Start Frontend Development Server
-
+**Terminal 2 - Frontend:**
 ```bash
 cd client
 npm run dev
 ```
+Frontend runs on `http://localhost:5173`
 
-The frontend will run on `http://localhost:5173`
+5. **Access the Application**
 
-## 📁 Project Structure
+Open browser and navigate to: `http://localhost:5173`
+
+## Features
+
+### Authentication
+- User registration with validation
+- Login with JWT tokens
+- Protected routes
+- Password hashing with bcrypt
+
+### Form Validation
+- **Email**: Valid format (user@example.com)
+- **Password**: Min 8 chars, 1 uppercase, 1 lowercase, 1 number
+- **Name**: Min 2 characters
+- Real-time validation feedback
+- Password strength indicator
+
+### Payment Integration (Mock)
+- Three subscription plans (Basic ₹299, Pro ₹599, Enterprise ₹999)
+- Complete payment flow with backend API
+- Payment history tracking
+- Order creation and verification
+- Database persistence
+
+## Project Structure
 
 ```
-project-root/
-├── client/                      # React frontend
+payauth/
+├── client/                 # React frontend (Vite)
 │   ├── src/
-│   │   ├── components/
-│   │   │   └── ProtectedRoute.jsx
-│   │   ├── pages/
-│   │   │   ├── Home.jsx         # Landing page
-│   │   │   ├── Login.jsx        # Login page with validation
-│   │   │   ├── Register.jsx     # Registration page with validation
-│   │   │   └── User.jsx         # User dashboard with Razorpay
-│   │   ├── utils/
-│   │   │   ├── api.js           # Axios configuration & payment API
-│   │   │   └── validation.js    # Form validation utilities
-│   │   ├── App.jsx              # Main app with routing
-│   │   ├── main.jsx             # Entry point
-│   │   └── index.css            # Tailwind CSS
-│   ├── package.json
-│   └── vite.config.js
+│   │   ├── components/    # Reusable components
+│   │   ├── pages/         # Page components
+│   │   ├── utils/         # API & validation utilities
+│   │   └── App.jsx        # Main app with routing
+│   └── package.json
 │
-└── server/                      # Node.js backend
+└── server/                # Node.js backend (Express)
     ├── src/
-    │   ├── config/
-    │   │   └── database.js      # MongoDB connection
-    │   ├── controllers/
-    │   │   ├── authController.js
-    │   │   ├── userController.js
-    │   │   └── paymentController.js  # Payment logic
-    │   ├── middlewares/
-    │   │   ├── auth.js          # JWT verification
-    │   │   └── errorHandler.js
-    │   ├── models/
-    │   │   ├── User.js          # User schema
-    │   │   └── Payment.js       # Payment schema
-    │   ├── routes/
-    │   │   ├── auth.js
-    │   │   ├── user.js
-    │   │   └── payment.js       # Payment routes
-    │   ├── services/
-    │   │   ├── authService.js
-    │   │   └── userService.js
-    │   ├── utils/
-    │   │   ├── bcrypt.js
-    │   │   ├── jwt.js
-    │   │   └── validator.js
-    │   ├── app.js               # Express app setup
-    │   └── server.js            # Server entry point
+    │   ├── config/        # Database configuration
+    │   ├── controllers/   # Request handlers
+    │   ├── middlewares/   # Auth & error handling
+    │   ├── models/        # MongoDB schemas
+    │   ├── routes/        # API routes
+    │   ├── services/      # Business logic
+    │   ├── utils/         # Helper functions
+    │   └── server.js      # Entry point
     └── package.json
 ```
 
-## 🔑 API Endpoints
+## API Endpoints
 
 ### Authentication
-
-- `POST /api/auth/register` - Register new user
-  ```json
-  {
-    "name": "John Doe",
-    "email": "john@example.com",
-    "password": "Password123"
-  }
-  ```
-
+- `POST /api/auth/register` - Register user
 - `POST /api/auth/login` - Login user
-  ```json
-  {
-    "email": "john@example.com",
-    "password": "Password123"
-  }
-  ```
 
-### User
+### User (Protected)
+- `GET /api/users/profile` - Get user profile
 
-- `GET /api/users/profile` - Get user profile (requires authentication)
-  - Headers: `Authorization: Bearer <token>`
+### Payment (Protected)
+- `POST /api/payment/create-order` - Create payment order
+- `POST /api/payment/verify` - Verify payment
+- `GET /api/payment/history` - Get payment history
+- `GET /api/payment/:orderId` - Get payment details
 
-### Payment
+## Testing the Application
 
-- `POST /api/payment/create-order` - Create payment order (requires authentication)
-  ```json
-  {
-    "amount": 599,
-    "plan": "Pro"
-  }
-  ```
+1. **Register a new user**
+   - Navigate to `/register`
+   - Fill in name, email, password
+   - Observe real-time validation
 
-- `POST /api/payment/verify` - Verify payment (requires authentication)
-  ```json
-  {
-    "orderId": "mock_order_123",
-    "paymentId": "mock_payment_456",
-    "signature": "mock_signature_789"
-  }
-  ```
+2. **Login**
+   - Navigate to `/login`
+   - Use registered credentials
 
-- `GET /api/payment/history` - Get payment history (requires authentication)
-  - Headers: `Authorization: Bearer <token>`
+3. **Test Payment Flow**
+   - Go to user dashboard
+   - Click "Subscribe" on any plan
+   - Review payment modal
+   - Click "Pay" to simulate payment
+   - Check payment history table
 
-- `GET /api/payment/:orderId` - Get payment details (requires authentication)
-  - Headers: `Authorization: Bearer <token>`
+## Technology Stack
 
-## 🎨 Design Features
+**Frontend:**
+- React 19
+- React Router v6
+- Axios
+- Tailwind CSS
+- Vite
 
-### Color Theme
-- Primary: Blue (#2563eb, #3b82f6)
-- Gradients: Blue shades for backgrounds
-- Accent: White for contrast
+**Backend:**
+- Node.js
+- Express.js
+- MongoDB + Mongoose
+- bcryptjs
+- jsonwebtoken
+- CORS
 
-### Layout
-- **Login/Register Pages**: Split-screen design
-  - Left: Form with validation
-  - Right: Gradient background with features
-- **User Dashboard**: 
-  - Profile card with avatar
-  - Account information
-  - Razorpay payment cards with three tiers
+## Assumptions & Design Decisions
 
-### Validation UI
-- Real-time error messages
-- Field-level validation feedback
-- Red borders for invalid inputs
-- Helper text for password requirements
+1. **Database**: MongoDB is used for data persistence. Ensure MongoDB is running before starting the server.
 
-## 💳 Razorpay Integration
+2. **Authentication**: JWT tokens are stored in localStorage. For production, consider HTTP-only cookies for better security.
 
-The application includes a **complete mock Razorpay integration** with backend API support:
+3. **Payment Integration**: This is a MOCK implementation for demonstration. It includes:
+   - Complete backend API structure
+   - Database persistence
+   - Full payment flow simulation
+   - No real money transactions occur
 
-### Features
-- **Backend API**: Complete payment endpoints for order creation and verification
-- **Database Persistence**: All payments stored in MongoDB
-- **Payment History**: View all past transactions
-- **Three Subscription Plans**: 
-  - Basic (₹299/month): 5 Projects, Basic Support, 1GB Storage
-  - Pro (₹599/month): Unlimited Projects, Priority Support, 10GB Storage
-  - Enterprise (₹999/month): Everything in Pro, 24/7 Support, Unlimited Storage
-- **Mock Payment Flow**: Simulates complete Razorpay checkout process
-- **Secure**: All payment endpoints require authentication
+4. **Validation Rules**:
+   - Email must match standard format
+   - Password requires 8+ characters with mixed case and numbers
+   - All validation happens both client-side and server-side
 
-### Payment Flow
-1. User clicks "Subscribe" button
-2. Frontend calls backend to create order
-3. Backend generates order ID and saves to database
-4. Mock Razorpay checkout simulated (2-second delay)
-5. Payment verified on backend
-6. Payment status updated in database
-7. Payment history refreshed
+5. **Security**:
+   - Passwords hashed with bcrypt (10 salt rounds)
+   - Protected routes require valid JWT tokens
+   - CORS enabled for local development
 
-### Implementation Details
-See [RAZORPAY_IMPLEMENTATION.md](./RAZORPAY_IMPLEMENTATION.md) for complete documentation on:
-- Architecture and components
-- API endpoints
-- Converting to real Razorpay integration
-- Security considerations
-- Testing guide
+6. **UI/UX**:
+   - Clean, professional design
+   - Real-time validation feedback
+   - Responsive layout
+   - Loading states for better UX
 
-**Note**: This is a mock implementation for demonstration. For production:
-1. Sign up at [Razorpay](https://razorpay.com/)
+## Converting to Real Razorpay
+
+To use real Razorpay integration:
+
+1. Sign up at [razorpay.com](https://razorpay.com)
 2. Get API keys (test/live)
 3. Install Razorpay SDK: `npm install razorpay`
-4. Update payment controller with real Razorpay API calls
+4. Update `paymentController.js` with real Razorpay API calls
 5. Add Razorpay checkout script to frontend
-6. Implement webhook handlers for payment status updates
+6. Update environment variables with Razorpay keys
 
-## 🔒 Security Features
+## Troubleshooting
 
-- Passwords hashed with bcrypt (10 salt rounds)
-- JWT tokens for authentication
-- Protected API routes
-- HTTP-only cookies (optional)
-- Input validation and sanitization
-- CORS configuration
+**MongoDB Connection Error:**
+- Ensure MongoDB is running: `mongod`
+- Check MONGODB_URI in `.env` file
+- For Atlas, ensure IP whitelist is configured
 
-## 🧪 Testing
+**Port Already in Use:**
+- Change PORT in server `.env` file
 
-### Manual Testing Checklist
+**CORS Errors:**
+- Verify backend is running on port 5000
 
-#### Authentication
-- [ ] User registration with valid data
-- [ ] Registration validation (email format, password strength)
-- [ ] User login with correct credentials
-- [ ] Login validation errors
-- [ ] Protected route access without token
-- [ ] User dashboard loads correctly
-- [ ] Logout functionality
+**Token Errors:**
+- Clear localStorage and re-login
+- Check JWT_SECRET is set in server `.env`
 
-#### Payment Integration
-- [ ] Payment buttons visible on user dashboard
-- [ ] Click "Subscribe" on Basic plan (₹299)
-- [ ] Order created successfully (check console/network)
-- [ ] Mock payment processes (2-second delay)
-- [ ] Success message displayed
-- [ ] Payment appears in history table
-- [ ] Payment status shows "success"
-- [ ] Repeat for Pro and Enterprise plans
-- [ ] Payment history persists after page refresh
+## Development Commands
 
-## 📝 Assumptions & Design Decisions
+**Backend:**
+```bash
+npm run dev    # Development with nodemon
+npm start      # Production mode
+```
 
-1. **Database**: MongoDB is used for user storage. Can be replaced with in-memory storage for testing.
+**Frontend:**
+```bash
+npm run dev    # Development server
+npm run build  # Production build
+npm run preview # Preview production build
+```
 
-2. **Authentication**: JWT tokens stored in localStorage (can be moved to HTTP-only cookies for better security).
+## Notes
 
-3. **Validation**: 
-   - Email: Standard regex pattern
-   - Password: Minimum 8 characters with uppercase, lowercase, and number
-   - Name: Minimum 2 characters
+- This is a demonstration project showcasing MERN stack capabilities
+- Payment integration is mocked but follows real Razorpay flow
+- All features are functional with backend API integration
+- Database models and API endpoints are production-ready
 
-4. **Payment**: Mock implementation with backend API for demonstration. Real Razorpay integration requires:
-   - Razorpay account and API keys
-   - Backend order creation with Razorpay SDK
-   - Razorpay checkout script in frontend
-   - Payment verification with cryptographic signature
-   - Webhook handlers for async payment updates
-   - See RAZORPAY_IMPLEMENTATION.md for conversion guide
+## License
 
-5. **Styling**: Tailwind CSS for rapid development and consistent design.
+This project is for educational/demonstration purposes.
 
-6. **Error Handling**: Centralized error handling middleware on backend.
+---
 
-## 🚧 Future Enhancements
-
-- [ ] Email verification
-- [ ] Password reset functionality
-- [ ] Real Razorpay integration with live keys
-- [ ] User profile editing
-- [ ] Payment refunds
-- [ ] Invoice generation (PDF)
-- [ ] Email notifications for payments
-- [ ] Admin dashboard
-- [ ] Social authentication (Google, Facebook)
-- [ ] Two-factor authentication
-- [ ] Subscription management (cancel/upgrade)
-- [ ] Payment analytics dashboard
-
-## 🐛 Known Issues
-
-- Mock payment doesn't create actual Razorpay transactions (by design)
-- No email verification on registration
-- Tokens don't expire (add refresh token mechanism)
-- Payment history table not responsive on very small screens
-
-## 📄 License
-
-This project is for educational/assessment purposes.
-
-## 👨‍💻 Developer
-
-Created as part of a MERN Stack & Razorpay Integration assessment.
-
-## 📞 Support
-
-For questions or issues, please create an issue in the repository.
+**Need Help?** Check that:
+1. MongoDB is running
+2. Both `.env` files are configured
+3. Dependencies are installed (`npm install`)
+4. Ports 5000 and 5173 are available
